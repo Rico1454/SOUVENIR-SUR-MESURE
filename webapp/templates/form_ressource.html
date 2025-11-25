@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>{{ title }}</h1>
+
+    <form method="post">
+        <label for="nom">Nom</label>
+        <input type="text" name="nom" id="nom" value="{{ ressource.nom if ressource else '' }}" required>
+
+        <label for="fournisseur">Fournisseur</label>
+        <input type="text" name="fournisseur" id="fournisseur" value="{{ ressource.fournisseur if ressource else '' }}">
+
+        <label for="url_fournisseur">URL Fournisseur</label>
+        <input type="url" name="url_fournisseur" id="url_fournisseur" value="{{ ressource.url_fournisseur if ressource else '' }}">
+
+        <div class="grid">
+            <label for="prix_achat_lot">
+                Prix du lot (€)
+                <input type="number" step="0.01" name="prix_achat_lot" id="prix_achat_lot" value="{{ ressource.prix_achat_lot if ressource else 0.0 }}">
+            </label>
+            <label for="longueur_lot_cm">
+                Longueur (cm)
+                <input type="number" step="0.01" name="longueur_lot_cm" id="longueur_lot_cm" value="{{ ressource.longueur_lot_cm if ressource else 1.0 }}">
+            </label>
+        </div>
+        <div class="grid">
+            <label for="largeur_lot_cm">
+                Largeur (cm)
+                <input type="number" step="0.01" name="largeur_lot_cm" id="largeur_lot_cm" value="{{ ressource.largeur_lot_cm if ressource else 1.0 }}">
+            </label>
+            <label for="unites_par_lot">
+                Unités par lot
+                <input type="number" name="unites_par_lot" id="unites_par_lot" value="{{ ressource.unites_par_lot if ressource else 1 }}">
+            </label>
+        </div>
+
+        <button type="submit">Enregistrer</button>
+    </form>
+{% endblock %}
