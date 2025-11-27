@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Enregistrer un Nouvel Achat</h1>
+
+    <form method="post">
+        <label for="ressource_id">Ressource</label>
+        <select name="ressource_id" id="ressource_id" required>
+            {% for ressource in toutes_les_ressources %}
+            <option value="{{ ressource.id }}">{{ ressource.nom }}</option>
+            {% endfor %}
+        </select>
+
+        <div class="grid">
+            <label for="quantite">
+                Quantité (nombre de lots)
+                <input type="number" name="quantite" id="quantite" required>
+            </label>
+            <label for="cout_total">
+                Coût Total (€)
+                <input type="number" step="0.01" name="cout_total" id="cout_total" required>
+            </label>
+        </div>
+
+        <label for="date_achat">Date d'achat</label>
+        <input type="date" name="date_achat" id="date_achat" required>
+
+        <button type="submit">Enregistrer l'Achat</button>
+    </form>
+{% endblock %}
