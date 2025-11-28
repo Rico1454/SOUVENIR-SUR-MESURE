@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Gestion des Ressources - {{ super() }}{% endblock %}
+
+{% block content %}
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h1>Gestion des Ressources</h1>
+        <a href="{{ url_for('ajouter_ressource_route') }}" role="button">Ajouter une ressource</a>
+    </div>
+
+    <figure>
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">Nom</th>
+                    <th scope="col">Stock</th>
+                    <th scope="col">Fournisseur</th>
+                    <th scope="col">Prix (€/unité)</th>
+                    <th scope="col">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for ressource in ressources %}
+                <tr>
+                    <td>{{ ressource.nom }}</td>
+                    <td>{{ "%.2f"|format(ressource.stock) }}</td>
+                    <td><a href="{{ ressource.url_fournisseur }}" target="_blank">{{ ressource.fournisseur }}</a></td>
+                    <td>{{ "%.4f"|format(ressource.prix_unitaire) }}</td>
+                    <td>
+                        <a href="{{ url_for('edit_ressource_route', id=ressource.id) }}">Modifier</a> -
+                        <form action="{{ url_for('delete_ressource_route', id=ressource.id) }}" method="post" style="display: inline;" onsubmit="return confirm('Êtes-vous sûr?');">
+                            <button type="submit" class="pico-color-red-600" style="background-color: transparent; border: none; color: var(--pico-color-red-600); cursor: pointer; padding: 0; text-decoration: underline;">Supprimer</button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5">Aucune ressource trouvée.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </figure>
+
+{% endblock %}
