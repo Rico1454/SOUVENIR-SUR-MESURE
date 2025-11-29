@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Gestion des Utilisateurs</h1>
+
+    <div class="grid">
+        <article>
+            <h2>Utilisateurs Actuels</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nom d'utilisateur</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for user in utilisateurs %}
+                    <tr>
+                        <td>{{ user[1] }}</td>
+                        <td>
+                            {% if user[1] != 'admin' %}
+                            <form action="{{ url_for('supprimer_utilisateur_route', id=user[0]) }}" method="post" onsubmit="return confirm('Êtes-vous sûr?');">
+                                <button type="submit" class="pico-color-red-600">Supprimer</button>
+                            </form>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </article>
+        <article>
+            <h2>Ajouter un Utilisateur</h2>
+            <form method="post" action="{{ url_for('ajouter_utilisateur_route') }}">
+                <label for="username">Nom d'utilisateur</label>
+                <input type="text" id="username" name="username" required>
+                <label for="password">Mot de passe</label>
+                <input type="password" id="password" name="password" required>
+                <button type="submit">Ajouter</button>
+            </form>
+        </article>
+    </div>
+{% endblock %}

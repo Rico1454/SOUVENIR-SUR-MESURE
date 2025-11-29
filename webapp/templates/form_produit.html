@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>{{ title }}</h1>
+
+    <form method="post">
+        <div class="grid">
+            <label>
+                Nom du produit
+                <input type="text" name="nom" value="{{ produit.nom if produit else '' }}" required>
+            </label>
+            <label>
+                Prix de vente (€)
+                <input type="number" step="0.01" name="prix_de_vente" value="{{ produit.prix_de_vente if produit else '' }}" required>
+            </label>
+        </div>
+        <label>Catégorie Fiscale</label>
+        <select name="categorie_fiscale" required>
+            <option value="Vente de marchandises" {% if produit and produit.categorie_fiscale.value == 'Vente de marchandises' %}selected{% endif %}>Vente de marchandises</option>
+            <option value="Prestation de services" {% if produit and produit.categorie_fiscale.value == 'Prestation de services' %}selected{% endif %}>Prestation de services</option>
+        </select>
+        <div class="grid">
+            <label>
+                Temps machine (min)
+                <input type="number" name="temps_machine_minutes" value="{{ produit.temps_machine_minutes if produit else 0 }}">
+            </label>
+            <label>
+                Temps main d'œuvre (min)
+                <input type="number" name="temps_main_oeuvre_minutes" value="{{ produit.temps_main_oeuvre_minutes if produit else 0 }}">
+            </label>
+        </div>
+
+        <fieldset>
+            <legend>Recette</legend>
+            <table id="recette-table">
+                <thead>
+                    <tr>
+                        <th>Ressource</th>
+                        <th>Quantité</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="recette-items">
+                    {% if produit %}
+                        {% for item in produit.recette %}
+                            <tr data-id="{{ item.ressource_id }}">
+                                <td>{{ ressources_map[item.ressource_id] }}<input type="hidden" name="recette-ressource_id" value="{{ item.ressource_id }}"></td>
+                                <td>{{ item.quantite }}<input type="hidden" name="recette-quantite" value="{{ item.quantite }}"></td>
+                                <td><button type="button" onclick="supprimerLigne(this)">❌</button></td>
+                            </tr>
+                        {% endfor %}
+                    {% endif %}
+                </tbody>
+            </table>
+            <div class="grid">
+                <select id="new-ressource">
+                    {% for ressource in toutes_les_ressources %}
+                    <option value="{{ ressource.id }}">{{ ressource.nom }}</option>
+                    {% endfor %}
+                </select>
+                <input type="number" step="0.01" id="new-quantite" placeholder="Quantité">
+                <button type="button" onclick="ajouterLigne()">Ajouter</button>
+            </div>
+        </fieldset>
+
+        <button type="submit">Enregistrer</button>
+    </form>
+
+    <script>
+        function ajouterLigne() {
+            const ressourceSelect = document.getElementById('new-ressource');
+            const quantiteInput = document.getElementById('new-quantite');
+            const tableBody = document.getElementById('recette-items');
+
+            const ressourceId = ressourceSelect.value;
+            const ressourceNom = ressourceSelect.options[ressourceSelect.selectedIndex].text;
+            const quantite = quantiteInput.value;
+
+            if (!quantite) {
+                alert('Veuillez entrer une quantité.');
+                return;
+            }
+
+            const newRow = `
+                <tr data-id="${ressourceId}">
+                    <td>${ressourceNom}<input type="hidden" name="recette-ressource_id" value="${ressourceId}"></td>
+                    <td>${quantite}<input type="hidden" name="recette-quantite" value="${quantite}"></td>
+                    <td><button type="button" onclick="supprimerLigne(this)">❌</button></td>
+                </tr>
+            `;
+            tableBody.insertAdjacentHTML('beforeend', newRow);
+            quantiteInput.value = '';
+        }
+
+        function supprimerLigne(btn) {
+            btn.closest('tr').remove();
+        }
+    </script>
+{% endblock %}

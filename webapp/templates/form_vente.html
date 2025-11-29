@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Enregistrer une Nouvelle Vente</h1>
+
+    <form method="post">
+        <label for="produit_id">Produit</label>
+        <select name="produit_id" id="produit_id" required>
+            {% for produit in tous_les_produits %}
+            <option value="{{ produit.id }}">{{ produit.nom }} ({{ "%.2f"|format(produit.prix_de_vente) }} €)</option>
+            {% endfor %}
+        </select>
+
+        <div class="grid">
+            <label for="quantite">
+                Quantité vendue
+                <input type="number" name="quantite" id="quantite" value="1" required>
+            </label>
+            <label for="date_vente">
+                Date de vente
+                <input type="date" name="date_vente" id="date_vente" required>
+            </label>
+        </div>
+
+        <button type="submit">Enregistrer la Vente</button>
+    </form>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <article class="grid">
+        <div>
+            <hgroup>
+                <h1>Connexion</h1>
+                <h2>Accès à l'application de gestion</h2>
+            </hgroup>
+            <form method="post">
+                <input type="text" name="username" placeholder="Nom d'utilisateur" aria-label="Nom d'utilisateur" required>
+                <input type="password" name="password" placeholder="Mot de passe" aria-label="Mot de passe" required>
+                <button type="submit" class="contrast">Se connecter</button>
+            </form>
+        </div>
+        <div></div>
+    </article>
+{% endblock %}
