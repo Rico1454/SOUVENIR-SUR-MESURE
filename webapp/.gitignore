@@ -1,0 +1,7 @@
+# Fichiers de cache Python
+__pycache__/
+*.pyc
+
+# Fichiers de log
+*.log
+webapp_output.log

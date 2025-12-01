@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Gestion des Produits - {{ super() }}{% endblock %}
+
+{% block content %}
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h1>Gestion des Produits</h1>
+        <a href="{{ url_for('ajouter_produit_route') }}" role="button">Ajouter un produit</a>
+    </div>
+
+    <figure>
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">Nom</th>
+                    <th scope="col">Prix de Vente</th>
+                    <th scope="col">Catégorie</th>
+                    <th scope="col">Coût de Revient</th>
+                    <th scope="col">Marge</th>
+                    <th scope="col">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for data in produits_enrichis %}
+                <tr>
+                    <td>{{ data.produit.nom }}</td>
+                    <td>{{ "%.2f"|format(data.produit.prix_de_vente) }} €</td>
+                    <td>{{ data.produit.categorie_fiscale.value }}</td>
+                    <td>{{ "%.2f"|format(data.cout) }} €</td>
+                    <td style="color: {{ 'var(--pico-color-green-500)' if data.marge >= 0 else 'var(--pico-color-red-500)' }};">
+                        {{ "%.2f"|format(data.marge) }} €
+                    </td>
+                    <td>
+                        <a href="{{ url_for('edit_produit_route', id=data.produit.id) }}">Modifier</a> -
+                        <form action="{{ url_for('delete_produit_route', id=data.produit.id) }}" method="post" style="display: inline;" onsubmit="return confirm('Êtes-vous sûr?');">
+                            <button type="submit" class="pico-color-red-600" style="background-color: transparent; border: none; color: var(--pico-color-red-600); cursor: pointer; padding: 0; text-decoration: underline;">Supprimer</button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6">Aucun produit trouvé.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </figure>
+{% endblock %}

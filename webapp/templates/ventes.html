@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h1>Historique des Ventes</h1>
+        <a href="{{ url_for('ajouter_vente_route') }}" role="button">Nouvelle Vente</a>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Produit</th>
+                <th>Client</th>
+                <th>Quantité</th>
+                <th>Prix Total</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for vente in ventes %}
+            <tr>
+                <td>{{ vente.date_vente }}</td>
+                <td>{{ vente.produit_nom }}</td>
+                <td>
+                    {% if vente.client_id %}
+                        <a href="{{ url_for('edit_client_route', id=vente.client_id) }}">{{ vente.client_nom }}</a>
+                    {% else %}
+                        {{ vente.client_nom }}
+                    {% endif %}
+                </td>
+                <td>{{ vente.quantite }}</td>
+                <td>{{ "%.2f"|format(vente.prix_total) }} EUR</td>
+                <td>
+                    <a href="{{ url_for('facture_vente_route', id=vente.id) }}" target="_blank">Facture</a>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="6">Aucune vente enregistrée pour le moment.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

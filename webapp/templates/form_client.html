@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>{{ title }}</h1>
+
+    <form method="post">
+        <label for="nom">Nom</label>
+        <input type="text" name="nom" id="nom" value="{{ client.nom if client else '' }}" required>
+
+        <div class="grid">
+            <label for="email">
+                Email
+                <input type="email" name="email" id="email" value="{{ client.email if client else '' }}">
+            </label>
+            <label for="telephone">
+                Téléphone
+                <input type="tel" name="telephone" id="telephone" value="{{ client.telephone if client else '' }}">
+            </label>
+        </div>
+
+        <label for="adresse">Adresse</label>
+        <textarea name="adresse" id="adresse">{{ client.adresse if client else '' }}</textarea>
+
+        <button type="submit">Enregistrer</button>
+    </form>
+{% endblock %}

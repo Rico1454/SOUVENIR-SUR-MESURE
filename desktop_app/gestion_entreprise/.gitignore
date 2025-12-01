@@ -1,0 +1,11 @@
+# Fichiers de cache Python
+__pycache__/
+*.pyc
+
+# Fichier de base de données local
+gestion_entreprise.db
+
+# Fichiers de build PyInstaller
+/build/
+/dist/
+*.spec
